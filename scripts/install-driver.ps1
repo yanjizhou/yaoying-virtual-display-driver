@@ -101,8 +101,20 @@ if ($IsTestSigned) {
             }
         }
     }
-    $BcdOut = (bcdedit /enum "{current}" 2>&1 | Out-String)
-    if ($BcdOut -notmatch "testsigning\s+(Yes|是)") {
+    $TestSigningOn = $false
+    try {
+        $startOpts = (Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control" -Name "SystemStartOptions" -ErrorAction Stop).SystemStartOptions
+        if ($startOpts -match "(?i)TESTSIGNING") { $TestSigningOn = $true }
+    } catch {}
+    if (-not $TestSigningOn) {
+        try {
+            $BcdOut = (& bcdedit.exe /enum "{current}" 2>&1 | Out-String)
+            if ($BcdOut -match "testsigning\s+(Yes|是)") { $TestSigningOn = $true }
+        } catch {
+            Write-Host "    [INFO] 跳过 bcdedit 检测（当前系统策略限制运行 bcdedit.exe），继续安装驱动。" -ForegroundColor Gray
+        }
+    }
+    if (-not $TestSigningOn) {
         Write-Warning "当前系统未启用测试签名模式（testsigning）。测试签名驱动可能会被 Windows 拦截（设备管理器 Code 52）。"
         Write-Warning "如需在测试机加载测试签名驱动，请执行：bcdedit /set testsigning on 并重启 Windows。"
     }
