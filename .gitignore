@@ -1,0 +1,33 @@
+# Build outputs & intermediate artifacts
+out/
+obj/
+x64/
+ARM64/
+Debug/
+Release/
+packages/
+
+# Signing keys & local certificates (NEVER commit private keys or test certs)
+*.pfx
+*.p12
+*.snk
+*.cer
+*.pvk
+*.spc
+*.cab
+*.ddf
+
+# Visual Studio / IDE files
+.vs/
+*.user
+*.suo
+*.sln.docstates
+*.log
+*.tlog
+*.pdb
+*.ipdb
+*.iobj
+
+# OS metadata
+.DS_Store
+Thumbs.db

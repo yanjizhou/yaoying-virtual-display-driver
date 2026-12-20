@@ -1,0 +1,73 @@
+;
+; Yaoying Indirect Display Driver (IddCx 1.4 / UMDF 2.15)
+; Copyright (c) Yaoying. All rights reserved.
+;
+
+[Version]
+Signature="$Windows NT$"
+ClassGuid={4d36e968-e325-11ce-bfc1-08002be10318}
+Class=Display
+Provider=%ManufacturerName%
+CatalogFile=yaoying_idd.cat
+DriverVer=12/11/2026,1.0.0.0
+PnpLockDown=1
+
+[Manufacturer]
+%ManufacturerName%=Standard,NTamd64,NTarm64
+
+[Standard.NTamd64]
+%DeviceName%=YaoyingIdd_Install, Root\YaoyingIddCx
+
+[Standard.NTarm64]
+%DeviceName%=YaoyingIdd_Install, Root\YaoyingIddCx
+
+[YaoyingIdd_Install.NT]
+Include=WUDFRD.inf
+Needs=WUDFRD.NT
+CopyFiles=UMDriverCopy
+
+[YaoyingIdd_Install.NT.hw]
+Include=WUDFRD.inf
+Needs=WUDFRD.NT.HW
+AddReg=YaoyingIdd_HardwareDeviceSettings
+
+[YaoyingIdd_HardwareDeviceSettings]
+HKR,, "UpperFilters",  %REG_MULTI_SZ%, "IndirectKmd"
+HKR, "WUDF", "DeviceGroupId", %REG_SZ%, "YaoyingIddGroup"
+HKR,, "DeviceCharacteristics", 0x10001, 0x0100
+HKR,, "Security",, "D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GA;;;UD)(A;;GRGW;;;AU)"
+
+[YaoyingIdd_Install.NT.Services]
+Include=WUDFRD.inf
+Needs=WUDFRD.NT.Services
+
+[YaoyingIdd_Install.NT.Wdf]
+UmdfService=yaoying_idd,YaoyingIdd_Service_Install
+UmdfServiceOrder=yaoying_idd
+UmdfKernelModeClientPolicy=AllowKernelModeClients
+UmdfFileObjectPolicy=AllowNullAndUnknownFileObjects
+
+[YaoyingIdd_Service_Install]
+UmdfLibraryVersion=$UMDFVERSION$
+ServiceBinary=%12%\UMDF\yaoying_idd.dll
+UmdfExtensions=IddCx0102
+
+[DestinationDirs]
+UMDriverCopy=12,UMDF
+
+[UMDriverCopy]
+yaoying_idd.dll
+
+[SourceDisksNames]
+1=%DiskName%
+
+[SourceDisksFiles]
+yaoying_idd.dll=1
+
+[Strings]
+ManufacturerName="Yaoying"
+DiskName="Yaoying Virtual Display Driver Installation Disk"
+DeviceName="Yaoying Virtual Extended Display Adapter"
+
+REG_MULTI_SZ=0x00010000
+REG_SZ=0x00000000
