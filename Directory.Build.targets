@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <_NuGetPkgDir>$(MSBuildThisFileDirectory)packages\</_NuGetPkgDir>
+    <_WdkVer>10.0.26100.2454</_WdkVer>
+    <_SdkCppTargets>$(_NuGetPkgDir)Microsoft.Windows.SDK.CPP.$(_WdkVer)\build\native\Microsoft.Windows.SDK.CPP.targets</_SdkCppTargets>
+    <_SdkX64Targets>$(_NuGetPkgDir)Microsoft.Windows.SDK.CPP.x64.$(_WdkVer)\build\native\Microsoft.Windows.SDK.CPP.x64.targets</_SdkX64Targets>
+    <_SdkArm64Targets>$(_NuGetPkgDir)Microsoft.Windows.SDK.CPP.arm64.$(_WdkVer)\build\native\Microsoft.Windows.SDK.CPP.arm64.targets</_SdkArm64Targets>
+    <_WdkX64Targets>$(_NuGetPkgDir)Microsoft.Windows.WDK.x64.$(_WdkVer)\build\native\Microsoft.Windows.WDK.x64.targets</_WdkX64Targets>
+    <_WdkArm64Targets>$(_NuGetPkgDir)Microsoft.Windows.WDK.ARM64.$(_WdkVer)\build\native\Microsoft.Windows.WDK.ARM64.targets</_WdkArm64Targets>
+  </PropertyGroup>
+
+  <Import Project="$(_SdkCppTargets)" Condition="'$(MSBuildProjectExtension)' == '.vcxproj' and Exists('$(_SdkCppTargets)')" />
+  <Import Project="$(_SdkX64Targets)" Condition="'$(MSBuildProjectExtension)' == '.vcxproj' and '$(Platform)' == 'x64' and Exists('$(_SdkX64Targets)')" />
+  <Import Project="$(_SdkArm64Targets)" Condition="'$(MSBuildProjectExtension)' == '.vcxproj' and '$(Platform)' == 'ARM64' and Exists('$(_SdkArm64Targets)')" />
+  <Import Project="$(_WdkX64Targets)" Condition="'$(MSBuildProjectExtension)' == '.vcxproj' and '$(Platform)' == 'x64' and Exists('$(_WdkX64Targets)')" />
+  <Import Project="$(_WdkArm64Targets)" Condition="'$(MSBuildProjectExtension)' == '.vcxproj' and '$(Platform)' == 'ARM64' and Exists('$(_WdkArm64Targets)')" />
+</Project>
